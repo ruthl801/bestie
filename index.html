@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bestie ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body class="bg-white">
+    <div id="app">
+        <div id="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <div id="content">
+            <!-- Step 1: Initial Reveal -->
+            <div class="step active" id="step1">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gradient">Hey Hadil</h1>
+                <div class="emoji"><img src="first.gif" alt="GIF" class="gif-img"></div>
+                <p class="text-xl text-gray-700 mb-8">I made something special for you...</p>
+                <button class="btn" id="start-btn">Let's Begin</button>
+            </div>
+
+            <!-- Step 2: love checker -->
+            <div class="step" id="step2">
+                <div class="emoji"><img src="mygif.gif" alt="GIF" class="gif-img"></div>
+                <p class="text-lg text-gray-700 mb-6">do u love me?!</p>
+                <div class="buttons-container">
+                    <button class="btn" id="yes-btn">Yes! ❤️</button>
+                    <button class="btn no-btn" id="no-btn">No</button>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step" id="step3">
+                <h1 class="text-3xl md:text-4xl font-bold mb-6 text-gradient">I knew you'd say YES 💕</h1>
+                <div class="emoji"><img src="besito.gif" alt="GIF" class="gif-img"></div>
+                <p>you don't even realize how special you are to me</p>
+                
+                <button class="btn" id="next-btn-3">What next? 💭</button>
+            </div>
+
+            <!-- Step 4: game intro -->
+            <div class="step" id="step4">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gradient">a small game first</h2>
+                <p class="text-lg text-gray-700 mb-6">let's play a little game!</p>
+                <p>Catch as many hearts as you can in 20 seconds! 💕</p>
+                <button class="btn" id="next-btn-4">Let's Play! 🎮</button>
+            </div>
+
+            <!-- Step 5: play game -->
+            <div class="step" id="step5">
+                <h2 class="text-3xl font-bold mb-4 text-gradient">Catch the Hearts 💕</h2>
+                <div class="mb-4">
+                    Score: <span id="score">0</span> |
+                    Time: <span id="timer">20</span>s
+                </div>
+                <div id="gameCanvas" style="
+                    position: relative;
+                    width: 100%;
+                    height: 300px;
+                    background: rgba(255,255,255,0.4);
+                    overflow: hidden;
+                    border-radius: 15px;
+                "></div>
+            </div>
+
+            <!-- Step 6: game end -->
+            <div class="step" id="step6">
+                <div class="emoji"><img src="winner.gif" alt="GIF" class="gif-img"></div>
+                <p class="text-xl text-gray-700 mb-8">I wish you've enjoyed</p>
+                <p class="text-xl text-gray-700 mb-8">Now it's time for another question</p>
+                <button class="btn" id="next-btn-6">What is it ?!</button>
+            </div>
+
+            <!-- Step 7: Valentine -->
+            <div class="step" id="step7">
+                <div class="emoji"><img src="shy.gif" alt="GIF" class="gif-img"></div>
+                <h3 class="text-4xl md:text-5xl font-bold mb-6 text-gradient">would you be my valentine ?</h3>
+                <p class="text-xl text-gray-700 mb-8">think carefully</p>
+                <div class="buttons-container">
+                    <button class="btn" id="yes-btn_second">Yes</button>
+                    <button class="btn no-btn" id="no-btn_second">No</button>
+                </div>
+            </div>
+
+            <!-- Step 8: answer no -->
+            <div class="step" id="step8">
+                <p class="text-xl text-gray-700 mb-8">Actually it wasn't a choice</p>
+                <div class="emoji"><img src="third.gif" alt="GIF" class="gif-img"></div>
+                <p class="text-xl text-gray-700 mb-8">u're my valentine any way 😏</p>
+                <button class="btn" id="next-btn-8">ok</button>
+            </div>
+              
+            <!-- Step 9: answer yes -->
+             <!-- COUNTDOWN -->
+            <div class="step" id="step9">
+            <h1 id="count" class="text-5xl text-gradient">3...</h1>
+            </div>
+
+            <!-- STEP 10 OFFICIAL -->
+            <div class="step" id="step10">
+            <h2 class="text-3xl text-gradient mb-4">You're officially my Valentine 💖</h2>
+            <p>I don’t need roses.</p>
+            <p>I don’t need chocolates.</p>
+            <p>I just need you ❤️</p>
+            <button class="btn" id="next-btn-9">Open Something Special 💌</button>
+            </div>
+            <!-- STEP 8 OPEN WHEN -->
+            <div class="step" id="step11">
+            <h2 class="text-3xl text-gradient mb-4">Open when… 💌</h2>
+            <button class="btn" onclick="showLetter('miss')">When you miss me</button>
+            <button class="btn" onclick="showLetter('sad')">When you're sad</button>
+            <button class="btn" onclick="showLetter('jealous')">When you're jealous</button>
+            <button class="btn" onclick="showLetter('sleep')">When you can’t sleep</button>
+            <p id="letter" class="mt-4"></p>
+            <button class="btn" id="next-btn-10">Continue</button>
+            </div>
+            <!-- STEP 9 LUCKY -->
+            <div class="step" id="step12">
+            <h2 class="text-3xl text-gradient mb-4">Who is the luckiest person? 😏</h2>
+            <button class="btn" onclick="lucky()">Me</button>
+            <button class="btn" onclick="lucky()">You</button>
+            <button class="btn" onclick="lucky()">Both</button>
+            <p id="luckyMsg"></p>
+            </div>
+
+            <!-- STEP 10 FINAL -->
+            <div class="step" id="step13">
+            <h2 class="text-3xl text-gradient mb-4">You thought this was just a game?</h2>
+            <p>It was actually a reminder…</p>
+            <p><b>That I choose you. Every day.</b></p>
+            <div id="reasons" class="mt-4"></div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Step Navigation
+        let currentStep = 1;
+        const totalSteps = 13;
+
+        function updateProgressBar() {
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+            updateProgressBar();
+        }
+
+        // Game logic
+        let currentScore = 0;
+        let timeLeft = 20;
+        let timerInterval;
+        let heartSpawnInterval;
+
+        function startGame() {
+            currentScore = 0;
+            timeLeft = 20;
+            updateScore();
+            updateTimer();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimer();
+                if (timeLeft <= 0) endGame();
+            }, 1000);
+
+            heartSpawnInterval = setInterval(spawnHeart, 700);
+        }
+
+        function spawnHeart() {
+            const canvas = document.getElementById('gameCanvas');
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            const emojis = ['❤️', '💕', '💖', '💗', '💝', '💘'];
+            heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * (canvas.offsetWidth - 40) + 'px';
+            heart.style.animationDuration = (2.5 + Math.random() * 1.5) + 's';
+
+            heart.onclick = () => {
+                currentScore++;
+                updateScore();
+                heart.remove();
+            };
+
+            canvas.appendChild(heart);
+
+            setTimeout(() => {
+                if (heart.parentNode) heart.remove();
+            }, 4000);
+        }
+
+        function updateScore() { document.getElementById('score').textContent = currentScore; }
+        function updateTimer() { document.getElementById('timer').textContent = timeLeft; }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            clearInterval(heartSpawnInterval);
+            document.getElementById('gameCanvas').innerHTML = '';
+            setTimeout(() => { currentStep = 6; showStep(currentStep); triggerConfetti(); }, 800);
+        }
+
+        function triggerConfetti() {
+            confetti({ particleCount: 200, spread: 80, origin: { y: 0.6 }, colors: ['#ff69b4', '#ff1493', '#ff0000', '#ffc0cb'] });
+        }
+        // OPEN WHEN LETTERS
+        function showLetter(type){
+        const letters={
+        miss:"Close your eyes. Imagine me hugging you. I'm always with you.",
+        sad:"Even on your worst days, you are still my favorite person.",
+        jealous:"You don’t need to compete. I chose you. I keep choosing you.",
+        sleep:"If your mind is loud, remember someone loves you deeply."
+        };
+        document.getElementById("letter").innerText=letters[type];
+        }
+
+        // LUCKY QUESTION
+        function lucky(){
+        document.getElementById("luckyMsg").innerText="Correct answer: You. Because you have me 😌✨";
+        setTimeout(()=>{
+        currentStep = 13; showStep(currentStep);
+        showReasons();
+        },5500);
+        }
+        // COUNTDOWN
+        function startCountdown(){
+        let c=3;
+        let el=document.getElementById("count");
+        let int=setInterval(()=>{
+        c--;
+        if(c>0){ el.innerText=c+"..."; }
+        else{
+        clearInterval(int);
+        currentStep = 10; showStep(currentStep);
+        }
+        },1000);
+        }
+        // WHY I LOVE YOU ANIMATION
+        function showReasons(){
+        const arr=[
+        "❤️ I love your smile",
+        "❤️ I love your patience",
+        "❤️ I love how you protect me",
+        "❤️ I love how you stay",
+        "I don’t just love you. I’m proud of you."
+        ];
+        let i=0;
+        let int=setInterval(()=>{
+        if(i<arr.length){
+        let p=document.createElement("p");
+        p.innerText=arr[i];
+        document.getElementById("reasons").appendChild(p);
+        i++;
+        }else clearInterval(int);
+        },1200);
+        }
+        // Button event listeners
+        document.getElementById('start-btn').addEventListener('click', () => { currentStep = 2; showStep(currentStep); });
+        document.getElementById('yes-btn').addEventListener('click', () => { currentStep = 3; showStep(currentStep); });
+        document.getElementById('no-btn').addEventListener('click', () => {
+            const step = document.getElementById('step2'); step.classList.add('shake');
+            setTimeout(() => step.classList.remove('shake'), 500);
+        });
+        document.getElementById('next-btn-3').addEventListener('click', () => { currentStep = 4; showStep(currentStep); });
+        document.getElementById('next-btn-4').addEventListener('click', () => { currentStep = 5; showStep(currentStep); startGame(); });
+        document.getElementById('next-btn-6').addEventListener('click', () => { currentStep = 7; showStep(currentStep); });
+        document.getElementById('no-btn_second').addEventListener('click', () => { currentStep = 8; showStep(currentStep); });
+        document.getElementById('yes-btn_second').addEventListener('click', () => { currentStep = 9; showStep(currentStep); startCountdown();});
+        document.getElementById('next-btn-8').addEventListener('click', () => { currentStep = 9; showStep(currentStep);startCountdown(); });
+        document.getElementById('next-btn-9').addEventListener('click', () => { currentStep = 11; showStep(currentStep) });
+
+        document.getElementById('next-btn-10').addEventListener('click', () => { currentStep = 12; showStep(currentStep); });
+        // Initialize progress bar
+        updateProgressBar();
+    </script>
+</body>
+</html>
